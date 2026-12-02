@@ -1,0 +1,165 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+
+/* GLOBAL RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --ra-primary: #69b8f5;
+  --ra-primary-dark: #3299ed;
+  --ra-primary-light: #a8d9ff;
+
+  --ra-navy: #080a3b;
+  --ra-text: #343b67;
+  --ra-muted: #78829f;
+
+  --ra-white: #ffffff;
+  --ra-background: #f4f9ff;
+  --ra-border: #dceeff;
+
+  --ra-gradient: linear-gradient(
+    135deg,
+    #a8d9ff,
+    #69b8f5,
+    #3299ed
+  );
+
+  --ra-shadow: 0 10px 35px rgba(50, 153, 237, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+
+  color: var(--ra-navy);
+  background: var(--ra-white);
+
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+::selection {
+  color: #ffffff;
+  background: var(--ra-primary-dark);
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f9ff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a8d9ff;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3299ed;
+}
+
+/* COMMON CONTAINER */
+
+.ra-container {
+  width: min(1320px, 88%);
+  margin: 0 auto;
+}
+
+/* COMMON BUTTON */
+
+.ra-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 14px 23px;
+
+  color: #ffffff;
+  background: var(--ra-gradient);
+
+  border: none;
+  border-radius: 7px;
+
+  font-weight: 700;
+
+  transition: 0.3s ease;
+}
+
+.ra-btn-primary:hover {
+  background: var(--ra-navy);
+  transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 75px;
+  }
+
+  .ra-container {
+    width: 90%;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

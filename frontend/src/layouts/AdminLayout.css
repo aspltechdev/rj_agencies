@@ -1,0 +1,222 @@
+
+/* =========================================
+   ADMIN MAIN LAYOUT
+========================================= */
+
+.admin-shell {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #f7f8f6;
+  color: #18333d;
+  font-family: "DM Sans", sans-serif;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.admin-sidebar {
+  width: 250px;
+  min-width: 250px;
+  height: 100%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: #102b36;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #47606a transparent;
+}
+
+/* =========================================
+   MAIN WORKSPACE
+========================================= */
+
+.admin-workspace {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* =========================================
+   TOP HEADER
+========================================= */
+
+.admin-topbar {
+  height: 76px;
+  min-height: 76px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 32px;
+  background: #ffffff;
+  border-bottom: 1px solid #e9edeb;
+  position: relative;
+  z-index: 10;
+}
+
+.topbar-label {
+  display: block;
+  color: #d77d37;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 5px;
+}
+
+.admin-topbar > div:first-child strong {
+  display: block;
+  color: #18333d;
+  font: 800 15px "Manrope", sans-serif;
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-profile > button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: #f7f8f6;
+  border: 1px solid #e9edeb;
+  border-radius: 8px;
+  color: #718087;
+  cursor: pointer;
+}
+
+.profile-avatar {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff1e5;
+  color: #d77d37;
+}
+
+.profile-info strong {
+  display: block;
+  color: #29434b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.profile-info span {
+  display: block;
+  color: #9ba6a8;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+/* =========================================
+   INTERNAL PAGE SCROLL
+========================================= */
+
+.admin-content {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 28px 30px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd4d1 transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Chrome / Edge / Safari scrollbar */
+
+.admin-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.admin-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.admin-content::-webkit-scrollbar-thumb {
+  background: #cbd4d1;
+  border-radius: 20px;
+}
+
+.admin-content::-webkit-scrollbar-thumb:hover {
+  background: #aebbb6;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+  .admin-sidebar {
+    width: 220px;
+    min-width: 220px;
+  }
+
+  .admin-topbar {
+    padding: 0 22px;
+  }
+
+  .admin-content {
+    padding: 24px 22px;
+  }
+}
+
+@media (max-width: 760px) {
+  .admin-sidebar {
+    width: 72px;
+    min-width: 72px;
+  }
+
+  .admin-topbar {
+    height: 68px;
+    min-height: 68px;
+    padding: 0 16px;
+  }
+
+  .admin-content {
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-topbar {
+    padding: 0 12px;
+  }
+
+  .admin-topbar > div:first-child strong {
+    font-size: 13px;
+  }
+
+  .admin-profile {
+    gap: 7px;
+  }
+
+  .profile-info {
+    display: none;
+  }
+
+  .admin-content {
+    padding: 18px 14px;
+  }
+}

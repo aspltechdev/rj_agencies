@@ -1,0 +1,376 @@
+
+.ra-about {
+  position: relative;
+  overflow: hidden;
+  padding: 110px 0 90px;
+  background: #ffffff;
+}
+
+.ra-about-container {
+  display: grid;
+  width: min(1380px, 90%);
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
+  gap: 75px;
+  margin: 0 auto;
+}
+
+/* IMAGE AREA */
+
+.ra-about-visual {
+  position: relative;
+  min-width: 0;
+  min-height: 560px;
+}
+
+.ra-about-image-frame {
+  position: absolute;
+  inset: 0 0 0 -8%;
+  overflow: hidden;
+  border-radius: 0 48% 48% 0;
+  background: #eaf5ff;
+}
+
+.ra-about-image-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.ra-about-visual:hover .ra-about-image-frame img {
+  transform: scale(1.045);
+}
+
+.ra-about-image-accent {
+  position: absolute;
+  top: 25px;
+  right: 10px;
+  width: 100px;
+  height: 100px;
+  border-top: 2px solid #69b8f5;
+  border-right: 2px solid #69b8f5;
+  border-radius: 0 45px 0 0;
+  pointer-events: none;
+}
+
+.ra-about-image-label {
+  position: absolute;
+  right: 0;
+  bottom: 35px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 4px;
+  color: #ffffff;
+  background: rgba(8, 10, 59, 0.78);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  backdrop-filter: blur(12px);
+}
+
+.ra-about-label-line {
+  width: 24px;
+  height: 2px;
+  background: #69b8f5;
+}
+
+/* CONTENT */
+
+.ra-about-content {
+  min-width: 0;
+  padding: 20px 0;
+}
+
+.ra-about-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+  color: #3299ed;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.ra-about-eyebrow span {
+  display: block;
+  width: 38px;
+  height: 1px;
+  background: #3299ed;
+}
+
+.ra-about-content h2 {
+  margin: 0;
+  color: #080a3b;
+  font-family: Inter, Arial, sans-serif;
+  font-size: clamp(35px, 4vw, 54px);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -2px;
+}
+
+.ra-about-content h2 span {
+  display: block;
+  max-width: 650px;
+  margin-top: 12px;
+  color: #3299ed;
+  font-size: clamp(20px, 2.1vw, 27px);
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: -0.7px;
+}
+
+.ra-about-description {
+  max-width: 650px;
+  margin: 25px 0 35px;
+  color: #56647a;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* STRENGTHS */
+
+.ra-about-strengths {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 35px;
+}
+
+.ra-about-strength {
+  display: flex;
+  min-height: 95px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 5px 12px;
+  border-right: 1px solid #dbe5ef;
+  color: #3299ed;
+  text-align: center;
+}
+
+.ra-about-strength:last-child {
+  border-right: 0;
+}
+
+.ra-about-strength div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ra-about-strength strong,
+.ra-about-strength span {
+  color: #080a3b;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.ra-about-strength strong {
+  font-weight: 750;
+}
+
+.ra-about-strength span {
+  font-weight: 500;
+}
+
+/* CTA */
+
+.ra-about-button {
+  display: inline-flex;
+  min-height: 51px;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 0 25px;
+  border-radius: 4px;
+  color: #ffffff;
+  background: #080a3b;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.ra-about-button:hover {
+  background: #3299ed;
+  transform: translateY(-3px);
+}
+
+.ra-about-button svg {
+  transition: transform 0.3s ease;
+}
+
+.ra-about-button:hover svg {
+  transform: translateX(5px);
+}
+
+/* STATS */
+
+.ra-about-stats {
+  display: grid;
+  width: min(1280px, 86%);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 65px auto 0;
+  padding: 30px 20px;
+  border: 1px solid #e5edf5;
+  border-radius: 8px;
+  background: #f8fbff;
+}
+
+.ra-about-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 15px;
+  border-right: 1px solid #d7e2ee;
+  text-align: center;
+}
+
+.ra-about-stat:last-child {
+  border-right: 0;
+}
+
+.ra-about-stat strong {
+  color: #080a3b;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.ra-about-stat span {
+  color: #68778b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+  .ra-about-container {
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 40px;
+  }
+
+  .ra-about-visual {
+    min-height: 480px;
+  }
+
+  .ra-about-strengths {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 15px;
+  }
+
+  .ra-about-strength:nth-child(2) {
+    border-right: 0;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+  .ra-about {
+    padding: 75px 0;
+  }
+
+  .ra-about-container {
+    width: 90%;
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .ra-about-visual {
+    min-height: 390px;
+  }
+
+  .ra-about-image-frame {
+    inset: 0;
+    border-radius: 8px 8px 100px 8px;
+  }
+
+  .ra-about-image-accent {
+    top: 12px;
+    right: 12px;
+  }
+
+  .ra-about-content {
+    padding: 0;
+  }
+
+  .ra-about-content h2 {
+    font-size: clamp(33px, 8vw, 43px);
+    letter-spacing: -1.5px;
+  }
+
+  .ra-about-content h2 span {
+    font-size: 21px;
+  }
+
+  .ra-about-description {
+    font-size: 14px;
+    margin: 18px 0 28px;
+  }
+
+  .ra-about-strengths {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 18px;
+  }
+
+  .ra-about-strength {
+    min-height: 105px;
+  }
+
+  .ra-about-strength:nth-child(2) {
+    border-right: 0;
+  }
+
+  .ra-about-stats {
+    width: 90%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 0;
+    margin-top: 45px;
+    padding: 24px 12px;
+  }
+
+  .ra-about-stat:nth-child(2) {
+    border-right: 0;
+  }
+
+  .ra-about-stat strong {
+    font-size: 27px;
+  }
+
+  .ra-about-stat span {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ra-about-visual {
+    min-height: 310px;
+  }
+
+  .ra-about-strength {
+    padding: 5px;
+  }
+
+  .ra-about-strength strong,
+  .ra-about-strength span {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ra-about-image-frame img,
+  .ra-about-button,
+  .ra-about-button svg {
+    transition: none;
+  }
+}

@@ -1,0 +1,106 @@
+
+/* =====================================
+   RAJALAKSHMI AGENCY
+   APPLICATION GLOBAL STYLES
+===================================== */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+/* PUBLIC WEBSITE */
+
+.public-layout {
+  width: 100%;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+.public-main {
+  width: 100%;
+  min-height: 60vh;
+}
+
+/* PAGE TRANSITIONS */
+
+.page-container {
+  width: 100%;
+  min-height: 60vh;
+}
+
+/* COMMON SECTION */
+
+.ra-section {
+  width: 100%;
+  padding: 90px 0;
+}
+
+.ra-section-light {
+  background: #ffffff;
+}
+
+.ra-section-blue {
+  background: #f4f9ff;
+}
+
+/* COMMON HEADINGS */
+
+.ra-section-title {
+  color: #080a3b;
+  font-size: clamp(32px, 4vw, 54px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.ra-section-subtitle {
+  color: #78829f;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* COMMON CARD */
+
+.ra-card {
+  background: #ffffff;
+  border: 1px solid #e3f1ff;
+  border-radius: 12px;
+  box-shadow: 0 10px 35px rgba(50, 153, 237, 0.08);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.ra-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(50, 153, 237, 0.14);
+}
+
+/* PAGE CONTENT */
+
+.ra-page {
+  width: min(1320px, 88%);
+  margin: 0 auto;
+  padding: 70px 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .ra-section {
+    padding: 65px 0;
+  }
+
+  .ra-page {
+    width: 90%;
+    padding: 45px 0;
+  }
+}

@@ -1,0 +1,487 @@
+
+.why-section {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 0;
+  background:
+    radial-gradient(
+      ellipse at 0% 100%,
+      rgba(168, 217, 255, 0.25),
+      transparent 35%
+    ),
+    #ffffff;
+}
+
+.why-container {
+  display: grid;
+  width: min(1380px, calc(100% - 60px));
+  grid-template-columns: 0.78fr 1.22fr;
+  align-items: center;
+  gap: 65px;
+  margin: 0 auto;
+}
+
+/* Image composition */
+
+.why-visual {
+  position: relative;
+  min-height: 660px;
+}
+
+.why-visual::before {
+  position: absolute;
+  top: -35px;
+  left: -100px;
+  width: 610px;
+  height: 720px;
+  border: 24px solid #dceeff;
+  border-radius: 0 55% 55% 0;
+  content: "";
+  pointer-events: none;
+}
+
+.why-visual-main {
+  position: absolute;
+  inset: 0 30px 30px -70px;
+  overflow: hidden;
+  border-radius: 0 210px 150px 0;
+  background: #dceeff;
+}
+
+.why-visual-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s ease;
+}
+
+.why-visual:hover .why-visual-main img {
+  transform: scale(1.04);
+}
+
+.why-visual-accent {
+  position: absolute;
+  z-index: 2;
+  width: 215px;
+  height: 185px;
+  overflow: hidden;
+  border: 7px solid #fff;
+  border-radius: 30px;
+  box-shadow: 0 12px 35px rgba(8, 10, 59, 0.13);
+}
+
+.why-visual-accent img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.why-accent-top {
+  top: 15px;
+  right: -15px;
+  transform: rotate(5deg);
+}
+
+.why-accent-bottom {
+  right: -20px;
+  bottom: 100px;
+  transform: rotate(-5deg);
+}
+
+/* Trust badge */
+
+.why-trust-badge {
+  position: absolute;
+  z-index: 3;
+  bottom: 0;
+  left: -35px;
+  display: flex;
+  max-width: 410px;
+  align-items: center;
+  gap: 17px;
+  padding: 24px 30px;
+  border: 5px solid #fff;
+  border-radius: 25px;
+  background: linear-gradient(120deg, #080a3b, #07549d);
+  color: #fff;
+  box-shadow: 0 15px 35px rgba(8, 10, 59, 0.17);
+}
+
+.why-trust-icon {
+  display: grid;
+  flex-shrink: 0;
+  width: 55px;
+  height: 55px;
+  place-items: center;
+  color: #a8d9ff;
+}
+
+.why-trust-badge div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.why-trust-badge strong {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.why-trust-badge span {
+  color: #dceeff;
+  font-size: 12px;
+}
+
+/* Heading */
+
+.why-content {
+  min-width: 0;
+}
+
+.why-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 20px;
+  color: #080a3b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.why-eyebrow span {
+  width: 35px;
+  height: 2px;
+  background: #3299ed;
+}
+
+.why-heading h2 {
+  margin: 0;
+  color: #080a3b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 4.1vw, 58px);
+  font-weight: 500;
+  letter-spacing: -1.8px;
+  line-height: 1.12;
+}
+
+.why-heading h2 span {
+  color: #167bd0;
+  font-style: italic;
+}
+
+.why-heading > p {
+  max-width: 700px;
+  margin: 17px 0 27px;
+  color: #53647d;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Benefit cards */
+
+.why-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.why-benefit-card {
+  min-width: 0;
+  min-height: 185px;
+  padding: 20px 18px;
+  border: 1px solid #edf3fa;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #ffffff, #f9fcff);
+  box-shadow: 0 9px 24px rgba(8, 10, 59, 0.045);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.why-benefit-card:hover {
+  transform: translateY(-6px);
+  border-color: #c7e4ff;
+  box-shadow: 0 16px 32px rgba(8, 10, 59, 0.09);
+}
+
+.why-benefit-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.why-benefit-icon {
+  display: grid;
+  flex-shrink: 0;
+  width: 57px;
+  height: 57px;
+  place-items: center;
+  border-radius: 50%;
+  background: #eaf5ff;
+  color: #167bd0;
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease;
+}
+
+.why-benefit-card:hover .why-benefit-icon {
+  transform: rotate(-8deg);
+  background: #dceeff;
+}
+
+.why-benefit-top h3 {
+  margin: 0;
+  color: #080a3b;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.why-benefit-line {
+  display: block;
+  width: 38px;
+  height: 2px;
+  margin: 13px 0 12px 70px;
+  background: #3299ed;
+}
+
+.why-benefit-card p {
+  margin: 0;
+  color: #65758b;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* CTA */
+
+.why-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.why-cta-line {
+  flex: 1;
+  height: 1px;
+  background: #c6dced;
+}
+
+.why-cta-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 55px;
+  padding: 0 30px;
+  border: 1px solid #080a3b;
+  border-radius: 35px;
+  background: #080a3b;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.why-cta-button:hover {
+  border-color: #3299ed;
+  background: #3299ed;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(50, 153, 237, 0.2);
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+  .why-container {
+    grid-template-columns: 0.75fr 1.25fr;
+    gap: 35px;
+  }
+
+  .why-visual {
+    min-height: 570px;
+  }
+
+  .why-visual::before {
+    width: 440px;
+    height: 620px;
+  }
+
+  .why-visual-main {
+    inset: 0 10px 40px -35px;
+  }
+
+  .why-visual-accent {
+    width: 160px;
+    height: 140px;
+  }
+
+  .why-trust-badge {
+    left: -20px;
+    max-width: 330px;
+    padding: 18px;
+  }
+
+  .why-benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+  .why-section {
+    padding: 70px 0;
+  }
+
+  .why-container {
+    display: flex;
+    width: calc(100% - 30px);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 45px;
+  }
+
+  .why-visual {
+    min-height: 480px;
+    margin: 0 10px;
+  }
+
+  .why-visual::before {
+    top: -15px;
+    left: -35px;
+    width: 85%;
+    height: 475px;
+    border-width: 14px;
+  }
+
+  .why-visual-main {
+    inset: 0 20px 55px -25px;
+    border-radius: 0 140px 100px 0;
+  }
+
+  .why-visual-accent {
+    width: 140px;
+    height: 120px;
+    border-width: 5px;
+    border-radius: 20px;
+  }
+
+  .why-accent-top {
+    top: 10px;
+    right: -10px;
+  }
+
+  .why-accent-bottom {
+    right: -15px;
+    bottom: 90px;
+  }
+
+  .why-trust-badge {
+    bottom: 0;
+    left: -15px;
+    max-width: 300px;
+    padding: 15px 17px;
+    border-width: 4px;
+  }
+
+  .why-trust-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .why-trust-badge strong {
+    font-size: 13px;
+  }
+
+  .why-trust-badge span {
+    font-size: 10px;
+  }
+
+  .why-heading h2 {
+    font-size: 39px;
+  }
+
+  .why-heading > p {
+    font-size: 13px;
+  }
+
+  .why-benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .why-benefit-card {
+    min-height: 175px;
+    padding: 15px 13px;
+    border-radius: 18px;
+  }
+
+  .why-benefit-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .why-benefit-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .why-benefit-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .why-benefit-top h3 {
+    font-size: 12px;
+  }
+
+  .why-benefit-line {
+    margin: 10px 0;
+  }
+
+  .why-benefit-card p {
+    font-size: 11px;
+  }
+
+  .why-cta-row {
+    gap: 10px;
+    margin-top: 25px;
+  }
+
+  .why-cta-button {
+    min-height: 49px;
+    padding: 0 18px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .why-benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .why-benefit-card {
+    min-height: auto;
+  }
+
+  .why-benefit-top {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-visual-main img,
+  .why-benefit-card,
+  .why-benefit-icon,
+  .why-cta-button {
+    transition: none;
+  }
+}
