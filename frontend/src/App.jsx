@@ -22,6 +22,8 @@ import AboutPage from "./pages/website/about/About";
 import Products from "./pages/website/products/Products";
 import Gallery from "./pages/website/gallery/Gallery";
 import Contact from "./pages/website/contact/Contact";
+import Brands from "./pages/website/brands/Brands";
+import ProductDetails from "./pages/website/products/ProductDetails";
 
 export default function App() {
   return (
@@ -32,6 +34,11 @@ export default function App() {
         <Route path="/" element={<Home />} />
 <Route path="/about" element={<AboutPage />} />
 <Route path="/products" element={<Products />} />
+<Route
+  path="/products/:slug"
+  element={<ProductDetails />}
+/>
+<Route path="/brands" element={<Brands />} />
 
 <Route path="/gallery" element={<Gallery />} />
 <Route path="/contact" element={<Contact />} />
