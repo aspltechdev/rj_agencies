@@ -1,0 +1,893 @@
+
+/* =========================================
+   DISTRIBUTION & BUSINESS REACH
+   RAJALAKSHMI AGENCY
+========================================= */
+
+.ra-reach-section {
+  --reach-navy: #080a3b;
+  --reach-blue: #0875d1;
+  --reach-sky: #69b8f5;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  padding: 100px 0 105px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 20%,
+      #ffffff 0%,
+      transparent 65%
+    ),
+    linear-gradient(
+      130deg,
+      #eaf5ff 0%,
+      #f9fcff 50%,
+      #edf7ff 100%
+    );
+}
+
+.ra-reach-glow {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(75px);
+  pointer-events: none;
+}
+
+.ra-reach-glow-one {
+  width: 380px;
+  height: 380px;
+  top: -180px;
+  right: -100px;
+  background: rgba(105, 184, 245, 0.22);
+}
+
+.ra-reach-glow-two {
+  width: 400px;
+  height: 400px;
+  bottom: -200px;
+  left: -130px;
+  background: rgba(50, 153, 237, 0.12);
+}
+
+/* CONTAINER */
+
+.ra-reach-container {
+  width: min(100% - 100px, 1480px);
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* HEADING */
+
+.ra-reach-heading {
+  max-width: 900px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.ra-reach-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  color: #104d91;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.ra-reach-eyebrow span {
+  width: 35px;
+  height: 3px;
+  border-radius: 5px;
+  background: var(--reach-blue);
+}
+
+.ra-reach-heading h2 {
+  margin: 18px 0 14px;
+  color: var(--reach-navy);
+  font-size: clamp(36px, 4vw, 55px);
+  font-weight: 820;
+  line-height: 1.12;
+  letter-spacing: -2px;
+}
+
+.ra-reach-heading h2 span {
+  display: block;
+  color: var(--reach-blue);
+  font-style: italic;
+}
+
+.ra-reach-heading p {
+  max-width: 760px;
+  margin: 0 auto;
+  color: #405572;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* MAIN LAYOUT */
+
+.ra-reach-layout {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: stretch;
+  gap: 27px;
+}
+
+/* =========================================
+   MAP CARD
+========================================= */
+
+.ra-reach-map-card {
+  min-width: 0;
+  padding: 27px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 18px 50px rgba(14, 67, 122, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+.ra-reach-map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.ra-reach-map-kicker {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--reach-blue);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.ra-reach-map-header h3 {
+  margin: 0;
+  color: var(--reach-navy);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.ra-reach-map-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid #d8ebfc;
+  border-radius: 30px;
+  background: #f0f8ff;
+  color: #1767a9;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ra-reach-map-status span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1baf78;
+}
+
+/* MAP AREA */
+
+.ra-reach-map {
+  position: relative;
+  height: 365px;
+  overflow: hidden;
+  border: 1px solid #d9edff;
+  border-radius: 18px;
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(105, 184, 245, 0.2),
+      transparent 60%
+    ),
+    linear-gradient(145deg, #e5f3ff, #f8fcff);
+}
+
+.ra-reach-map-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.42;
+  background-image:
+    linear-gradient(rgba(50, 153, 237, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(50, 153, 237, 0.09) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.ra-reach-route-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* CENTRAL HUB */
+
+.ra-reach-hub {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  transform: translate(-50%, -50%);
+}
+
+.ra-reach-hub-icon {
+  position: relative;
+  z-index: 2;
+  width: 57px;
+  height: 57px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid #ffffff;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1685d9, #0753a8);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(8, 102, 189, 0.28);
+}
+
+.ra-reach-hub-pulse {
+  position: absolute;
+  top: 0;
+  width: 57px;
+  height: 57px;
+  border: 1px solid #1685d9;
+  border-radius: 50%;
+  animation: ra-reach-pulse 2.2s infinite;
+}
+
+.ra-reach-hub > span {
+  padding: 5px 9px;
+  border-radius: 5px;
+  background: #ffffff;
+  color: var(--reach-navy);
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(8, 10, 59, 0.08);
+}
+
+@keyframes ra-reach-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* LOCATION MARKERS */
+
+.ra-reach-location {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transform: translate(-50%, -50%);
+  animation: ra-reach-pin-enter 0.6s both;
+  animation-delay: var(--pin-delay, 0s);
+}
+
+@keyframes ra-reach-pin-enter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -30%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.ra-reach-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0875d1;
+  filter: drop-shadow(0 4px 5px rgba(8, 102, 189, 0.2));
+}
+
+.ra-reach-location-name {
+  padding: 4px 7px;
+  border: 1px solid #d9ebfb;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #143a69;
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+  box-shadow: 0 3px 9px rgba(8, 10, 59, 0.06);
+}
+
+.ra-reach-map-caption {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #48729c;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+/* AREA LIST */
+
+.ra-reach-area-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px 16px;
+  padding: 21px 0 12px;
+}
+
+.ra-reach-area-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ra-reach-area-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: #1685d9;
+  box-shadow: 0 0 0 4px #e5f3ff;
+}
+
+.ra-reach-area-item strong,
+.ra-reach-area-item span {
+  display: block;
+}
+
+.ra-reach-area-item strong {
+  color: #142d55;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.ra-reach-area-item div > span {
+  margin-top: 3px;
+  color: #718096;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.ra-reach-map-note {
+  margin: 5px 0 0;
+  color: #8290a2;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   RIGHT SIDE
+========================================= */
+
+.ra-reach-side {
+  min-width: 0;
+}
+
+.ra-reach-image {
+  position: relative;
+  height: 245px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #dceeff;
+  box-shadow: 0 15px 35px rgba(8, 36, 77, 0.1);
+}
+
+.ra-reach-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.ra-reach-image:hover img {
+  transform: scale(1.05);
+}
+
+.ra-reach-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(8, 10, 59, 0.78),
+    transparent 75%
+  );
+}
+
+.ra-reach-image-label {
+  position: absolute;
+  left: 23px;
+  right: 23px;
+  bottom: 21px;
+  color: #ffffff;
+}
+
+.ra-reach-image-label span {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.ra-reach-image-label strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+/* INTRO */
+
+.ra-reach-intro {
+  padding: 23px 0 18px;
+}
+
+.ra-reach-intro-label {
+  color: var(--reach-blue);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.ra-reach-intro h3 {
+  margin: 8px 0 9px;
+  color: var(--reach-navy);
+  font-size: 25px;
+  font-weight: 820;
+  line-height: 1.2;
+  letter-spacing: -0.7px;
+}
+
+.ra-reach-intro h3 span {
+  display: block;
+  color: var(--reach-blue);
+}
+
+.ra-reach-intro p {
+  margin: 0;
+  color: #53647b;
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+/* SERVICE LIST */
+
+.ra-reach-services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ra-reach-service {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 5px 18px rgba(14, 67, 122, 0.045);
+}
+
+.ra-reach-service-icon {
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #e6f3ff;
+  color: #0875d1;
+}
+
+.ra-reach-service strong {
+  display: block;
+  color: var(--reach-navy);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.ra-reach-service span {
+  display: block;
+  margin-top: 5px;
+  color: #66768a;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   BOTTOM CTA
+========================================= */
+
+.ra-reach-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 40px;
+  padding: 27px 34px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(110deg, #080a3b, #0753a8 75%, #0875d1);
+  color: #ffffff;
+  box-shadow: 0 18px 40px rgba(8, 63, 130, 0.18);
+}
+
+.ra-reach-cta::after {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  right: 10%;
+  top: -270px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgba(255, 255, 255, 0.035),
+    0 0 0 75px rgba(255, 255, 255, 0.025);
+  pointer-events: none;
+}
+
+.ra-reach-cta-icon {
+  width: 57px;
+  height: 57px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.ra-reach-cta-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.ra-reach-cta-copy > span {
+  color: #a9d9ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.ra-reach-cta-copy h3 {
+  margin: 6px 0;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.ra-reach-cta-copy p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ra-reach-cta-button {
+  position: relative;
+  z-index: 2;
+  min-height: 49px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 0 22px;
+  border-radius: 40px;
+  background: #ffffff;
+  color: #0753a8;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+
+.ra-reach-cta-button:hover {
+  transform: translateY(-3px);
+  color: #080a3b;
+}
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1200px) {
+  .ra-reach-container {
+    width: calc(100% - 60px);
+  }
+
+  .ra-reach-layout {
+    grid-template-columns: 1fr 0.9fr;
+    gap: 18px;
+  }
+
+  .ra-reach-map-card {
+    padding: 20px;
+  }
+
+  .ra-reach-map {
+    height: 330px;
+  }
+
+  .ra-reach-area-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ra-reach-image {
+    height: 220px;
+  }
+
+  .ra-reach-service {
+    padding: 10px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .ra-reach-section {
+    padding: 80px 0;
+  }
+
+  .ra-reach-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .ra-reach-map {
+    height: 380px;
+  }
+
+  .ra-reach-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 22px;
+  }
+
+  .ra-reach-image {
+    height: 300px;
+  }
+
+  .ra-reach-intro {
+    padding: 5px 0;
+  }
+
+  .ra-reach-services {
+    grid-column: 1 / -1;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .ra-reach-section {
+    padding: 65px 0 75px;
+  }
+
+  .ra-reach-container {
+    width: calc(100% - 30px);
+  }
+
+  .ra-reach-heading {
+    margin-bottom: 30px;
+  }
+
+  .ra-reach-eyebrow {
+    gap: 9px;
+    font-size: 9px;
+    letter-spacing: 1.3px;
+  }
+
+  .ra-reach-eyebrow span {
+    width: 23px;
+    height: 2px;
+  }
+
+  .ra-reach-heading h2 {
+    margin: 15px 0 12px;
+    font-size: 32px;
+    letter-spacing: -1.2px;
+  }
+
+  .ra-reach-heading p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .ra-reach-map-card {
+    padding: 14px;
+    border-radius: 17px;
+  }
+
+  .ra-reach-map-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ra-reach-map-header h3 {
+    font-size: 18px;
+  }
+
+  .ra-reach-map {
+    height: 300px;
+    border-radius: 13px;
+  }
+
+  .ra-reach-location-name {
+    font-size: 8px;
+    padding: 3px 5px;
+  }
+
+  .ra-reach-pin svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .ra-reach-hub-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .ra-reach-hub-icon svg {
+    width: 20px;
+  }
+
+  .ra-reach-hub-pulse {
+    width: 45px;
+    height: 45px;
+  }
+
+  .ra-reach-hub > span {
+    font-size: 8px;
+  }
+
+  .ra-reach-area-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ra-reach-area-item strong {
+    font-size: 10px;
+  }
+
+  .ra-reach-area-item div > span {
+    font-size: 8px;
+  }
+
+  .ra-reach-map-note {
+    font-size: 9px;
+  }
+
+  .ra-reach-side {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .ra-reach-image {
+    width: 100%;
+    height: 215px;
+    border-radius: 15px;
+  }
+
+  .ra-reach-image-label {
+    left: 16px;
+    bottom: 15px;
+  }
+
+  .ra-reach-image-label strong {
+    font-size: 15px;
+  }
+
+  .ra-reach-intro {
+    padding: 24px 0 18px;
+  }
+
+  .ra-reach-intro h3 {
+    font-size: 23px;
+  }
+
+  .ra-reach-intro p {
+    font-size: 11px;
+  }
+
+  .ra-reach-services {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .ra-reach-service {
+    padding: 12px;
+  }
+
+  .ra-reach-service strong {
+    font-size: 11px;
+  }
+
+  .ra-reach-service span {
+    font-size: 10px;
+  }
+
+  .ra-reach-cta {
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 28px;
+    padding: 20px;
+    border-radius: 15px;
+  }
+
+  .ra-reach-cta-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .ra-reach-cta-copy {
+    flex-basis: calc(100% - 60px);
+  }
+
+  .ra-reach-cta-copy > span {
+    font-size: 8px;
+  }
+
+  .ra-reach-cta-copy h3 {
+    font-size: 17px;
+    line-height: 1.35;
+  }
+
+  .ra-reach-cta-copy p {
+    font-size: 10px;
+  }
+
+  .ra-reach-cta-button {
+    min-height: 45px;
+    margin-left: 58px;
+    font-size: 11px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .ra-reach-section *,
+  .ra-reach-section *::before,
+  .ra-reach-section *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

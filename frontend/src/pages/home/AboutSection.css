@@ -1,376 +1,650 @@
 
+/* =========================================
+   RAJALAKSHMI AGENCY
+   PREMIUM CORPORATE ABOUT SECTION
+========================================= */
+
 .ra-about {
+  --about-navy: #080a3b;
+  --about-blue: #1685d9;
+  --about-light: #eaf5ff;
+
   position: relative;
+  isolation: isolate;
+  width: 100%;
   overflow: hidden;
-  padding: 110px 0 90px;
-  background: #ffffff;
+  padding: 105px 0 110px;
+  background:
+    radial-gradient(
+      ellipse at 0% 0%,
+      rgba(105, 184, 245, 0.17),
+      transparent 32%
+    ),
+    radial-gradient(
+      ellipse at 100% 100%,
+      rgba(50, 153, 237, 0.13),
+      transparent 35%
+    ),
+    linear-gradient(120deg, #f5faff 0%, #ffffff 48%, #f0f7ff 100%);
 }
+
+.ra-about::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 500px;
+  height: 500px;
+  top: -280px;
+  right: -130px;
+  border-radius: 50%;
+  border: 1px solid rgba(50, 153, 237, 0.12);
+  box-shadow:
+    0 0 0 35px rgba(50, 153, 237, 0.025),
+    0 0 0 75px rgba(50, 153, 237, 0.02);
+  pointer-events: none;
+}
+
+.ra-about::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 380px;
+  height: 380px;
+  bottom: -250px;
+  left: -150px;
+  border-radius: 50%;
+  background: rgba(105, 184, 245, 0.16);
+  filter: blur(65px);
+  pointer-events: none;
+}
+
+/* MAIN LAYOUT */
 
 .ra-about-container {
-  display: grid;
-  width: min(1380px, 90%);
-  grid-template-columns: 0.85fr 1.15fr;
-  align-items: center;
-  gap: 75px;
+  position: relative;
+  z-index: 1;
+  width: min(100% - 100px, 1500px);
   margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: clamp(65px, 7vw, 115px);
 }
 
-/* IMAGE AREA */
+/* =========================================
+   LEFT IMAGE COMPOSITION
+========================================= */
 
 .ra-about-visual {
   position: relative;
+  width: 100%;
   min-width: 0;
-  min-height: 560px;
+  min-height: 610px;
 }
 
-.ra-about-image-frame {
+.ra-about-main-image {
   position: absolute;
-  inset: 0 0 0 -8%;
+  top: 0;
+  left: 0;
+  width: 82%;
+  height: 570px;
   overflow: hidden;
-  border-radius: 0 48% 48% 0;
-  background: #eaf5ff;
+  border-radius: 17px;
+  background: #dceeff;
+  box-shadow: 0 25px 65px rgba(8, 36, 77, 0.13);
 }
 
-.ra-about-image-frame img {
+.ra-about-main-image img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 1s ease;
 }
 
-.ra-about-visual:hover .ra-about-image-frame img {
+.ra-about-visual:hover .ra-about-main-image img {
   transform: scale(1.045);
 }
 
-.ra-about-image-accent {
+.ra-about-image-shade {
   position: absolute;
-  top: 25px;
-  right: 10px;
-  width: 100px;
-  height: 100px;
-  border-top: 2px solid #69b8f5;
-  border-right: 2px solid #69b8f5;
-  border-radius: 0 45px 0 0;
-  pointer-events: none;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 55%,
+    rgba(8, 10, 59, 0.25) 100%
+  );
 }
 
-.ra-about-image-label {
+/* FLOATING PHOTOS */
+
+.ra-about-floating-image {
   position: absolute;
+  z-index: 3;
+  overflow: hidden;
+  border: 5px solid rgba(255, 255, 255, 0.96);
+  background: #ffffff;
+  box-shadow: 0 18px 45px rgba(8, 36, 77, 0.16);
+  transition: transform 0.4s ease;
+}
+
+.ra-about-floating-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.ra-about-bakery-image {
+  top: 75px;
   right: 0;
-  bottom: 35px;
+  width: 44%;
+  height: 220px;
+  border-radius: 25px;
+}
+
+.ra-about-ingredient-image {
+  right: 0;
+  bottom: 0;
+  width: 47%;
+  height: 235px;
+  border-radius: 25px;
+}
+
+.ra-about-visual:hover .ra-about-bakery-image {
+  transform: translateY(-5px);
+}
+
+.ra-about-visual:hover .ra-about-ingredient-image {
+  transform: translateY(5px);
+}
+
+/* DISTRIBUTION BADGE */
+
+.ra-about-image-badge {
+  position: absolute;
+  z-index: 4;
+  left: -30px;
+  bottom: 75px;
+  min-width: 295px;
+  min-height: 112px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 13px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  border-radius: 4px;
+  gap: 17px;
+  padding: 20px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  background: linear-gradient(120deg, #1685d9, #0753a8);
   color: #ffffff;
-  background: rgba(8, 10, 59, 0.78);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.6px;
-  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 40px rgba(8, 102, 189, 0.25);
 }
 
-.ra-about-label-line {
-  width: 24px;
-  height: 2px;
-  background: #69b8f5;
+.ra-about-badge-icon {
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
 }
 
-/* CONTENT */
+.ra-about-image-badge span,
+.ra-about-image-badge strong {
+  display: block;
+}
+
+.ra-about-image-badge span {
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.ra-about-image-badge strong {
+  max-width: 190px;
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+/* DECORATIVE FRAME */
+
+.ra-about-visual-decoration {
+  position: absolute;
+  z-index: -1;
+  top: -23px;
+  left: -22px;
+  width: 140px;
+  height: 140px;
+  border-top: 2px solid rgba(22, 133, 217, 0.35);
+  border-left: 2px solid rgba(22, 133, 217, 0.35);
+  border-radius: 17px 0 0 0;
+}
+
+/* =========================================
+   RIGHT CONTENT
+========================================= */
 
 .ra-about-content {
+  position: relative;
   min-width: 0;
-  padding: 20px 0;
 }
 
 .ra-about-eyebrow {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 13px;
   margin-bottom: 25px;
-  color: #3299ed;
-  font-size: 11px;
+  color: #126ab7;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
 }
 
 .ra-about-eyebrow span {
-  display: block;
-  width: 38px;
-  height: 1px;
-  background: #3299ed;
+  width: 36px;
+  height: 2px;
+  border-radius: 5px;
+  background: #1685d9;
 }
 
-.ra-about-content h2 {
+.ra-about-title {
   margin: 0;
-  color: #080a3b;
-  font-family: Inter, Arial, sans-serif;
-  font-size: clamp(35px, 4vw, 54px);
-  font-weight: 750;
-  line-height: 1.12;
+  color: var(--about-navy);
+  font-size: clamp(35px, 3.4vw, 51px);
+  font-weight: 790;
+  line-height: 1.13;
   letter-spacing: -2px;
 }
 
-.ra-about-content h2 span {
+.ra-about-title span {
   display: block;
-  max-width: 650px;
-  margin-top: 12px;
-  color: #3299ed;
-  font-size: clamp(20px, 2.1vw, 27px);
-  font-weight: 650;
-  line-height: 1.4;
-  letter-spacing: -0.7px;
+  margin-top: 5px;
+  color: #1685d9;
+  font-style: italic;
 }
 
 .ra-about-description {
-  max-width: 650px;
-  margin: 25px 0 35px;
-  color: #56647a;
-  font-size: 15px;
+  max-width: 700px;
+  margin: 26px 0 32px;
+  color: #43536b;
+  font-size: 16px;
+  font-weight: 400;
   line-height: 1.9;
 }
 
-/* STRENGTHS */
+/* =========================================
+   BUSINESS STRENGTHS
+========================================= */
 
 .ra-about-strengths {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 0 0 35px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 25px;
+  row-gap: 27px;
+  margin-bottom: 38px;
 }
 
 .ra-about-strength {
+  min-width: 0;
   display: flex;
-  min-height: 95px;
-  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 7px 0;
+}
+
+.ra-about-strength:nth-child(even) {
+  padding-left: 22px;
+  border-left: 1px solid #d9e5f1;
+}
+
+.ra-about-strength-icon {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 5px 12px;
-  border-right: 1px solid #dbe5ef;
-  color: #3299ed;
-  text-align: center;
+  border: 1px solid rgba(50, 153, 237, 0.12);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #ffffff, #e6f4ff);
+  color: #0866bd;
 }
 
-.ra-about-strength:last-child {
-  border-right: 0;
+.ra-about-strength-copy {
+  min-width: 0;
 }
 
-.ra-about-strength div {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.ra-about-strength strong,
-.ra-about-strength span {
+.ra-about-strength-copy strong {
+  display: block;
   color: #080a3b;
-  font-size: 12px;
+  font-size: 15px;
+  font-weight: 780;
   line-height: 1.4;
 }
 
-.ra-about-strength strong {
-  font-weight: 750;
-}
-
-.ra-about-strength span {
-  font-weight: 500;
+.ra-about-strength-copy span {
+  display: block;
+  margin-top: 5px;
+  color: #68768a;
+  font-size: 12px;
+  line-height: 1.55;
 }
 
 /* CTA */
 
 .ra-about-button {
+  min-height: 58px;
   display: inline-flex;
-  min-height: 51px;
   align-items: center;
   justify-content: center;
-  gap: 13px;
-  padding: 0 25px;
-  border-radius: 4px;
+  gap: 25px;
+  padding: 0 17px 0 30px;
+  border-radius: 40px;
+  background: linear-gradient(110deg, #1685d9, #0753a8);
   color: #ffffff;
-  background: #080a3b;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 750;
   text-decoration: none;
-  transition: 0.3s ease;
+  box-shadow: 0 10px 25px rgba(8, 102, 189, 0.17);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
 }
 
 .ra-about-button:hover {
-  background: #3299ed;
-  transform: translateY(-3px);
+  transform: translateY(-4px);
+  background: linear-gradient(110deg, #080a3b, #126ab7);
+  color: #ffffff;
+  box-shadow: 0 15px 30px rgba(8, 10, 59, 0.2);
 }
 
-.ra-about-button svg {
+.ra-about-button-icon {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
   transition: transform 0.3s ease;
 }
 
-.ra-about-button:hover svg {
-  transform: translateX(5px);
+.ra-about-button:hover .ra-about-button-icon {
+  transform: translateX(4px);
 }
 
-/* STATS */
+/* =========================================
+   LARGE LAPTOP
+========================================= */
 
-.ra-about-stats {
-  display: grid;
-  width: min(1280px, 86%);
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 65px auto 0;
-  padding: 30px 20px;
-  border: 1px solid #e5edf5;
-  border-radius: 8px;
-  background: #f8fbff;
-}
-
-.ra-about-stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 15px;
-  border-right: 1px solid #d7e2ee;
-  text-align: center;
-}
-
-.ra-about-stat:last-child {
-  border-right: 0;
-}
-
-.ra-about-stat strong {
-  color: #080a3b;
-  font-size: clamp(26px, 3vw, 36px);
-  font-weight: 800;
-  letter-spacing: -1px;
-}
-
-.ra-about-stat span {
-  color: #68778b;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-/* TABLET */
-
-@media (max-width: 1050px) {
+@media (max-width: 1250px) {
   .ra-about-container {
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: 40px;
+    width: calc(100% - 70px);
+    gap: 60px;
   }
 
   .ra-about-visual {
-    min-height: 480px;
+    min-height: 540px;
+  }
+
+  .ra-about-main-image {
+    height: 500px;
+  }
+
+  .ra-about-bakery-image {
+    height: 190px;
+  }
+
+  .ra-about-ingredient-image {
+    height: 195px;
+  }
+
+  .ra-about-title {
+    font-size: 40px;
   }
 
   .ra-about-strengths {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 15px;
+    column-gap: 15px;
   }
 
-  .ra-about-strength:nth-child(2) {
-    border-right: 0;
+  .ra-about-strength:nth-child(even) {
+    padding-left: 14px;
+  }
+
+  .ra-about-strength {
+    gap: 10px;
+  }
+
+  .ra-about-strength-icon {
+    width: 48px;
+    height: 48px;
   }
 }
 
-/* MOBILE */
+/* =========================================
+   TABLET
+========================================= */
 
-@media (max-width: 760px) {
+@media (max-width: 950px) {
   .ra-about {
-    padding: 75px 0;
+    padding: 80px 0;
   }
 
   .ra-about-container {
-    width: 90%;
     grid-template-columns: 1fr;
-    gap: 35px;
+    gap: 65px;
+    width: calc(100% - 70px);
+  }
+
+  .ra-about-visual {
+    width: min(100%, 650px);
+    min-height: 550px;
+    margin: 0 auto;
+  }
+
+  .ra-about-main-image {
+    width: 80%;
+    height: 510px;
+  }
+
+  .ra-about-bakery-image {
+    width: 42%;
+    height: 205px;
+  }
+
+  .ra-about-ingredient-image {
+    width: 45%;
+    height: 205px;
+  }
+
+  .ra-about-content {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .ra-about-title {
+    font-size: 45px;
+  }
+
+  .ra-about-description {
+    font-size: 15px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .ra-about {
+    padding: 65px 0 75px;
+  }
+
+  .ra-about-container {
+    width: calc(100% - 38px);
+    gap: 48px;
   }
 
   .ra-about-visual {
     min-height: 390px;
   }
 
-  .ra-about-image-frame {
-    inset: 0;
-    border-radius: 8px 8px 100px 8px;
+  .ra-about-main-image {
+    width: 84%;
+    height: 350px;
+    border-radius: 12px;
   }
 
-  .ra-about-image-accent {
-    top: 12px;
-    right: 12px;
+  .ra-about-floating-image {
+    border-width: 3px;
+    border-radius: 14px;
   }
 
-  .ra-about-content {
-    padding: 0;
+  .ra-about-bakery-image {
+    top: 40px;
+    width: 43%;
+    height: 130px;
   }
 
-  .ra-about-content h2 {
-    font-size: clamp(33px, 8vw, 43px);
+  .ra-about-ingredient-image {
+    width: 45%;
+    height: 140px;
+  }
+
+  .ra-about-image-badge {
+    left: -10px;
+    bottom: 25px;
+    min-width: 225px;
+    min-height: 78px;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 11px;
+  }
+
+  .ra-about-badge-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .ra-about-badge-icon svg {
+    width: 25px;
+  }
+
+  .ra-about-image-badge span {
+    font-size: 10px;
+  }
+
+  .ra-about-image-badge strong {
+    font-size: 12px;
+  }
+
+  .ra-about-visual-decoration {
+    width: 90px;
+    height: 90px;
+    top: -12px;
+    left: -10px;
+  }
+
+  .ra-about-eyebrow {
+    margin-bottom: 18px;
+    font-size: 10px;
+  }
+
+  .ra-about-eyebrow span {
+    width: 25px;
+  }
+
+  .ra-about-title {
+    font-size: clamp(31px, 8vw, 39px);
     letter-spacing: -1.5px;
   }
 
-  .ra-about-content h2 span {
-    font-size: 21px;
-  }
-
   .ra-about-description {
-    font-size: 14px;
-    margin: 18px 0 28px;
+    margin: 18px 0 25px;
+    font-size: 13px;
+    line-height: 1.8;
   }
 
   .ra-about-strengths {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 10px;
     row-gap: 18px;
+    margin-bottom: 28px;
   }
 
   .ra-about-strength {
-    min-height: 105px;
+    gap: 9px;
   }
 
-  .ra-about-strength:nth-child(2) {
-    border-right: 0;
+  .ra-about-strength:nth-child(even) {
+    padding-left: 9px;
   }
 
-  .ra-about-stats {
-    width: 90%;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px 0;
-    margin-top: 45px;
-    padding: 24px 12px;
+  .ra-about-strength-icon {
+    width: 39px;
+    height: 39px;
   }
 
-  .ra-about-stat:nth-child(2) {
-    border-right: 0;
+  .ra-about-strength-icon svg {
+    width: 21px;
+    height: 21px;
   }
 
-  .ra-about-stat strong {
-    font-size: 27px;
-  }
-
-  .ra-about-stat span {
+  .ra-about-strength-copy strong {
     font-size: 11px;
+  }
+
+  .ra-about-strength-copy span {
+    margin-top: 3px;
+    font-size: 9px;
+  }
+
+  .ra-about-button {
+    min-height: 49px;
+    gap: 15px;
+    padding-left: 20px;
+    font-size: 12px;
+  }
+
+  .ra-about-button-icon {
+    width: 29px;
+    height: 29px;
   }
 }
 
-@media (max-width: 380px) {
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .ra-about-strengths {
+    grid-template-columns: 1fr;
+  }
+
+  .ra-about-strength:nth-child(even) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
   .ra-about-visual {
-    min-height: 310px;
+    min-height: 340px;
   }
 
-  .ra-about-strength {
-    padding: 5px;
-  }
-
-  .ra-about-strength strong,
-  .ra-about-strength span {
-    font-size: 11px;
+  .ra-about-main-image {
+    height: 305px;
   }
 }
+
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
-  .ra-about-image-frame img,
-  .ra-about-button,
-  .ra-about-button svg {
-    transition: none;
+  .ra-about *,
+  .ra-about *::before,
+  .ra-about *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

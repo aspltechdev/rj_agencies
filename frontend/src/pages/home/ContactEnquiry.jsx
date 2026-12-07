@@ -1,409 +1,200 @@
 
-import React, { useState } from "react";
 import { motion } from "framer-motion";
 import {
+  ArrowUpRight,
   ArrowRight,
   MessageCircle,
   Phone,
   MapPin,
   Mail,
-  User,
-  Store,
-  LayoutGrid,
   Truck,
   Headset,
-  FileText,
   Handshake,
-  CalendarDays,
-  CheckCircle2,
-  LoaderCircle,
+  Package,
+  Clock,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import api from "../../services/api";
+
 import "./ContactEnquiry.css";
 
-// Replace with Rajalakshmi Agency's actual WhatsApp number.
-// Include country code without + or spaces.
+// Replace with actual business contact details.
 const WHATSAPP_NUMBER = "91XXXXXXXXXX";
-
-// Update with the actual business contact details.
 const CONTACT_PHONE = "+91 XXXXX XXXXX";
-const CONTACT_ADDRESS =
-  "Rajalakshmi Agency, Puducherry, Tamil Nadu";
-
-const enquiryTypes = [
-  "Product Enquiry",
-  "Bulk Supply & Trade Orders",
-  "Bakery Ingredients",
-  "Frozen Foods",
-  "Brand Partnership",
-  "Product Consultation",
-  "Other",
-];
+const CONTACT_EMAIL = "info@rajalakshmiagency.com";
+const CONTACT_ADDRESS = "Pondicherry, India";
 
 const services = [
-  { icon: Truck, title: "Bulk Supply", subtitle: "& Trade Orders" },
-  { icon: Headset, title: "Product", subtitle: "Consultation" },
-  { icon: FileText, title: "Technical", subtitle: "Support" },
-  { icon: Handshake, title: "Business", subtitle: "Partnership" },
-  { icon: CalendarDays, title: "Schedule a", subtitle: "Meeting" },
+  {
+    icon: Package,
+    title: "Product Solutions",
+    subtitle: "Quality ingredients",
+  },
+  {
+    icon: Truck,
+    title: "Reliable Supply",
+    subtitle: "Distribution support",
+  },
+  {
+    icon: Headset,
+    title: "Customer Support",
+    subtitle: "Dedicated assistance",
+  },
+  {
+    icon: Handshake,
+    title: "Business Partnership",
+    subtitle: "Grow together",
+  },
 ];
 
-const initialForm = {
-  name: "",
-  businessName: "",
-  phone: "",
-  email: "",
-  enquiryType: "",
-  message: "",
-};
-
 function ContactEnquiry() {
-  const [form, setForm] = useState(initialForm);
-  const [status, setStatus] = useState("idle");
-  const [errorMessage, setErrorMessage] = useState("");
-
-  const updateField = (event) => {
-    const { name, value } = event.target;
-
-    setForm((previous) => ({
-      ...previous,
-      [name]: value,
-    }));
-  };
-
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    setStatus("loading");
-    setErrorMessage("");
-
-    try {
-      // Expected backend endpoint: POST /enquiries
-      await api.post("/enquiries", {
-        name: form.name.trim(),
-        businessName: form.businessName.trim(),
-        phone: form.phone.trim(),
-        email: form.email.trim(),
-        enquiryType: form.enquiryType,
-        message: form.message.trim(),
-      });
-
-      setStatus("success");
-      setForm(initialForm);
-    } catch (error) {
-      console.error("Enquiry submission failed:", error);
-
-      setStatus("error");
-      setErrorMessage(
-        error.response?.data?.message ||
-        "Unable to submit your enquiry. Please try again or contact us on WhatsApp."
-      );
-    }
-  };
-
-  const openWhatsApp = () => {
-    const message = encodeURIComponent(
-      "Hello Rajalakshmi Agency! I would like to know more about your products and services."
-    );
-
-    window.open(
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
-  };
+  const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    "Hello Rajalakshmi Agency! I would like to know more about your products and business partnership opportunities."
+  )}`;
 
   return (
-    <section className="contact-enquiry-section">
-      <div className="contact-enquiry-container">
+    <section className="ra-contact-cta">
+      <div className="ra-contact-bg-glow ra-contact-glow-one" />
+      <div className="ra-contact-bg-glow ra-contact-glow-two" />
 
-        <div className="contact-enquiry-main">
+      <div className="ra-contact-container">
 
-          {/* LEFT: Contact details */}
+        {/* MAIN CONTACT HERO */}
+        <div className="ra-contact-hero">
+
+          {/* LEFT CONTENT */}
           <motion.div
-            className="contact-info"
-            initial={{ opacity: 0, x: -35 }}
+            className="ra-contact-content"
+            initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.75 }}
           >
-            <span className="contact-eyebrow">
+            <div className="ra-contact-eyebrow">
               <span />
-              GET IN TOUCH
-            </span>
+              LET'S WORK TOGETHER
+            </div>
 
             <h2>
-              Let's Grow
+              Looking for a
               <br />
-              Your Food Business
+              <span>Reliable Supply</span>
               <br />
-              <span>Together.</span>
+              Partner?
             </h2>
 
-            <p className="contact-description">
-              Have a requirement, bulk order or partnership enquiry?
-              Our team is here to help you with the right products,
-              brands and solutions.
+            <p className="ra-contact-description">
+              From bakery essentials to food ingredients and
+              trusted brands, Rajalakshmi Agency is here to
+              support your business with quality products
+              and dependable service.
             </p>
 
-            {/* WhatsApp */}
-            <button
-              type="button"
-              className="contact-whatsapp-card"
-              onClick={openWhatsApp}
-            >
-              <span className="contact-whatsapp-icon">
-                <MessageCircle size={29} />
-              </span>
-
-              <span className="contact-whatsapp-text">
-                <strong>Chat on WhatsApp</strong>
-                <small>Get instant support & product details</small>
-              </span>
-
-              <span className="contact-whatsapp-arrow">
-                <ArrowRight size={20} />
-              </span>
-            </button>
-
-            {/* Phone */}
-            <a
-              href={`tel:${CONTACT_PHONE.replace(/\s/g, "")}`}
-              className="contact-detail-card"
-            >
-              <span className="contact-detail-icon">
-                <Phone size={31} />
-              </span>
-
-              <span>
-                <strong>{CONTACT_PHONE}</strong>
-                <small>Contact our team for assistance</small>
-              </span>
-            </a>
-
-            {/* Address */}
-            <div className="contact-detail-card">
-              <span className="contact-detail-icon">
-                <MapPin size={33} />
-              </span>
-
-              <span>
-                <strong>Pondicherry (HO)</strong>
-                <small>{CONTACT_ADDRESS}</small>
-              </span>
-            </div>
-
-            <a
-              href={`mailto:info@rajalakshmiagency.com`}
-              className="contact-email-link"
-            >
-              <Mail size={16} />
-              info@rajalakshmiagency.com
-            </a>
-          </motion.div>
-
-          {/* CENTRE: Enquiry form */}
-          <motion.div
-            className="contact-form-card"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-          >
-            <div className="contact-form-heading">
-              <span className="contact-form-heading-icon">
-                <Mail size={32} />
-              </span>
-
-              <div>
-                <h3>Enquire Now</h3>
-                <p>
-                  Tell us your requirement and our team will
-                  get back to you shortly.
-                </p>
-              </div>
-            </div>
-
-            {status === "success" ? (
-              <div className="contact-success">
-                <CheckCircle2 size={48} />
-                <h3>Thank You!</h3>
-                <p>
-                  Your enquiry has been submitted successfully.
-                  Our team will contact you shortly.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setStatus("idle")}
-                >
-                  Send Another Enquiry
-                </button>
-              </div>
-            ) : (
-              <form
-                className="contact-form"
-                onSubmit={handleSubmit}
+            {/* PRIMARY ACTIONS */}
+            <div className="ra-contact-actions">
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ra-contact-whatsapp"
               >
-                <div className="contact-form-grid">
+                <MessageCircle size={20} />
+                Chat With Our Team
+                <ArrowUpRight size={18} />
+              </a>
 
-                  <label className="contact-field">
-                    <span className="contact-field-icon">
-                      <User size={19} />
-                    </span>
-                    <input
-                      type="text"
-                      name="name"
-                      placeholder="Your Name *"
-                      value={form.name}
-                      onChange={updateField}
-                      required
-                      maxLength={100}
-                    />
-                  </label>
+              <a
+                href={`tel:${CONTACT_PHONE.replace(/\s/g, "")}`}
+                className="ra-contact-call"
+              >
+                <Phone size={19} />
+                Call Us
+              </a>
+            </div>
 
-                  <label className="contact-field">
-                    <span className="contact-field-icon">
-                      <Store size={19} />
-                    </span>
-                    <input
-                      type="text"
-                      name="businessName"
-                      placeholder="Business Name"
-                      value={form.businessName}
-                      onChange={updateField}
-                      maxLength={150}
-                    />
-                  </label>
-
-                  <label className="contact-field">
-                    <span className="contact-field-icon">
-                      <Phone size={19} />
-                    </span>
-                    <input
-                      type="tel"
-                      name="phone"
-                      placeholder="Phone Number *"
-                      value={form.phone}
-                      onChange={updateField}
-                      required
-                      maxLength={20}
-                    />
-                  </label>
-
-                  <label className="contact-field">
-                    <span className="contact-field-icon">
-                      <Mail size={19} />
-                    </span>
-                    <input
-                      type="email"
-                      name="email"
-                      placeholder="Email Address"
-                      value={form.email}
-                      onChange={updateField}
-                      maxLength={150}
-                    />
-                  </label>
-
+            {/* CONTACT DETAILS */}
+            <div className="ra-contact-details">
+              <div className="ra-contact-detail">
+                <span>
+                  <MapPin size={19} />
+                </span>
+                <div>
+                  <small>VISIT US</small>
+                  <strong>{CONTACT_ADDRESS}</strong>
                 </div>
+              </div>
 
-                <label className="contact-field contact-select-field">
-                  <span className="contact-field-icon">
-                    <LayoutGrid size={19} />
-                  </span>
-
-                  <select
-                    name="enquiryType"
-                    value={form.enquiryType}
-                    onChange={updateField}
-                    required
-                  >
-                    <option value="">Select Enquiry Type *</option>
-                    {enquiryTypes.map((type) => (
-                      <option key={type} value={type}>
-                        {type}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-
-                <label className="contact-message-field">
-                  <span className="contact-field-icon">
-                    <FileText size={19} />
-                  </span>
-
-                  <textarea
-                    name="message"
-                    placeholder="Your Requirement / Message *"
-                    value={form.message}
-                    onChange={updateField}
-                    required
-                    rows={4}
-                    maxLength={2000}
-                  />
-                </label>
-
-                {status === "error" && (
-                  <p className="contact-error-message">
-                    {errorMessage}
-                  </p>
-                )}
-
-                <button
-                  type="submit"
-                  className="contact-submit-button"
-                  disabled={status === "loading"}
-                >
-                  {status === "loading" ? (
-                    <>
-                      <LoaderCircle className="contact-spinner" size={19} />
-                      Submitting...
-                    </>
-                  ) : (
-                    <>
-                      Submit Enquiry
-                      <ArrowRight size={19} />
-                    </>
-                  )}
-                </button>
-              </form>
-            )}
-          </motion.div>
-
-          {/* RIGHT: Bakery image */}
-          <motion.div
-            className="contact-side-image"
-            initial={{ opacity: 0, x: 35 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <img
-              src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1000&q=85"
-              alt="Beautiful bakery cake and dessert"
-              loading="lazy"
-            />
-            <div className="contact-image-overlay">
-              <span>QUALITY INGREDIENTS</span>
-              <h3>Made for Your Business.</h3>
+              <div className="ra-contact-detail">
+                <span>
+                  <Mail size={19} />
+                </span>
+                <div>
+                  <small>EMAIL US</small>
+                  <a href={`mailto:${CONTACT_EMAIL}`}>
+                    {CONTACT_EMAIL}
+                  </a>
+                </div>
+              </div>
             </div>
           </motion.div>
 
+          {/* RIGHT IMAGE COMPOSITION */}
+          <motion.div
+            className="ra-contact-visual"
+            initial={{ opacity: 0, x: 40, scale: 0.97 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.85 }}
+          >
+            <div className="ra-contact-image-main">
+              <img
+                src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1200&q=90"
+                alt="Fresh bakery products and ingredients"
+                loading="lazy"
+              />
+            </div>
+
+            <div className="ra-contact-image-secondary">
+              <img
+                src="https://images.unsplash.com/photo-1608198093002-ad4e005484a0?auto=format&fit=crop&w=700&q=85"
+                alt="Professional bakery ingredients"
+                loading="lazy"
+              />
+            </div>
+
+            <div className="ra-contact-floating-card">
+              <div className="ra-contact-floating-icon">
+                <Handshake size={29} />
+              </div>
+              <div>
+                <strong>Your Business.</strong>
+                <span>Our Partnership.</span>
+              </div>
+            </div>
+
+            <div className="ra-contact-visual-label">
+              <span>RAJALAKSHMI AGENCY</span>
+              <strong>Quality. Trust. Partnership.</strong>
+            </div>
+          </motion.div>
         </div>
 
-        {/* Bottom service strip */}
+        {/* BOTTOM SERVICE STRIP */}
         <motion.div
-          className="contact-services"
-          initial={{ opacity: 0, y: 20 }}
+          className="ra-contact-services"
+          initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.65 }}
         >
-          {services.map((service) => {
+          {services.map((service, index) => {
             const Icon = service.icon;
 
             return (
-              <div className="contact-service-item" key={service.title}>
-                <Icon size={34} strokeWidth={1.7} />
+              <div className="ra-contact-service" key={service.title}>
+                <div className="ra-contact-service-icon">
+                  <Icon size={25} strokeWidth={1.7} />
+                </div>
+
                 <div>
                   <strong>{service.title}</strong>
                   <span>{service.subtitle}</span>
@@ -411,6 +202,25 @@ function ContactEnquiry() {
               </div>
             );
           })}
+        </motion.div>
+
+        {/* FINAL BLUE CTA */}
+        <motion.div
+          className="ra-contact-bottom-cta"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <div>
+            <span>HAVE A BUSINESS REQUIREMENT?</span>
+            <h3>Let's start a conversation.</h3>
+          </div>
+
+          <Link to="/contact" className="ra-contact-bottom-button">
+            Contact Our Team
+            <ArrowRight size={19} />
+          </Link>
         </motion.div>
 
       </div>
